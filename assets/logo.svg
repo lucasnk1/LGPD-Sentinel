@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t d">
+  <title id="t">LGPD Sentinel</title>
+  <desc id="d">Escudo com buraco de fechadura e um check, sobre fundo azul e verde.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3B8F"/>
+      <stop offset="1" stop-color="#0A7B5C"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D7E8F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <path d="M128 34 L204 63 V124 C204 170 172 205 128 223 C84 205 52 170 52 124 V63 Z" fill="url(#shield)"/>
+  <path d="M128 50 L190 74 V124 C190 161 165 190 128 206 C91 190 66 161 66 124 V74 Z" fill="none" stroke="#0B3B8F" stroke-opacity="0.18" stroke-width="3"/>
+  <circle cx="128" cy="112" r="17" fill="#0B3B8F"/>
+  <path d="M120 122 H136 L142 160 H114 Z" fill="#0B3B8F"/>
+  <circle cx="190" cy="190" r="30" fill="#12B981" stroke="#ffffff" stroke-width="6"/>
+  <path d="M176 190 L186 200 L205 180" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

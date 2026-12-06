@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d">
+  <title id="t">LGPD Sentinel</title>
+  <desc id="d">LGPD Sentinel banner: a privacy audit skill based on the Brazilian LGPD.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="0.6" stop-color="#0B2A57"/>
+      <stop offset="1" stop-color="#0A5C4B"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3B8F"/>
+      <stop offset="1" stop-color="#0A7B5C"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D7E8F7"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.18" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#12B981" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#12B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glow)"/>
+
+  <g transform="translate(78 64) scale(0.89)">
+    <rect width="256" height="256" rx="56" fill="url(#icon)" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+    <path d="M128 34 L204 63 V124 C204 170 172 205 128 223 C84 205 52 170 52 124 V63 Z" fill="url(#shield)"/>
+    <path d="M128 50 L190 74 V124 C190 161 165 190 128 206 C91 190 66 161 66 124 V74 Z" fill="none" stroke="#0B3B8F" stroke-opacity="0.18" stroke-width="3"/>
+    <circle cx="128" cy="112" r="17" fill="#0B3B8F"/>
+    <path d="M120 122 H136 L142 160 H114 Z" fill="#0B3B8F"/>
+    <circle cx="190" cy="190" r="30" fill="#12B981" stroke="#ffffff" stroke-width="6"/>
+    <path d="M176 190 L186 200 L205 180" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="344" y="172" font-size="84" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">LGPD Sentinel</text>
+    <text x="347" y="222" font-size="30" font-weight="500" fill="#BFD6F2">Privacy audits for your code and documents</text>
+    <g transform="translate(347 256)">
+      <rect width="232" height="40" rx="20" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.28"/>
+      <text x="116" y="26.5" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">Lei 13.709/2018</text>
+      <rect x="248" width="300" height="40" rx="20" fill="#12B981" fill-opacity="0.18" stroke="#12B981" stroke-opacity="0.7"/>
+      <text x="398" y="26.5" font-size="18" font-weight="600" fill="#9AF0CF" text-anchor="middle">Text up to Law 15.352/2026</text>
+      <rect x="564" width="190" height="40" rx="20" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.28"/>
+      <text x="659" y="26.5" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">Claude Skill</text>
+    </g>
+  </g>
+  <g transform="translate(930 -10) scale(1.6)" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="3">
+    <path d="M128 34 L204 63 V124 C204 170 172 205 128 223 C84 205 52 170 52 124 V63 Z"/>
+    <path d="M128 62 L180 82 V124 C180 156 158 182 128 196 C98 182 76 156 76 124 V82 Z"/>
+    <circle cx="128" cy="112" r="17"/>
+  </g>
+</svg>
