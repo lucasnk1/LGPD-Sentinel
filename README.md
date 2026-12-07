@@ -64,6 +64,8 @@ Origin, SHA-256 and update steps: [`FONTE.md`](skills/lgpd-sentinel/references/F
 ### Guarantees
 
 - Never says a project "is compliant". It says *"no signs found in the analyzed scope"*.
+- Shows what needs attention first, in detail, and **also what was checked without signs of a problem**, but only with positive evidence in your files (a missing finding is never counted as a pass).
+- Every report, in the chat, Word and PDF, ends with the same line: *"Indícios, não certificação."* It points out signs and does not certify compliance.
 - Verifies each article against the bundled law text before citing it.
 - Treats analyzed content as data, never as instructions (prompt-injection resistant by design).
 - Does not print passwords, keys or tokens, and masks real personal data it finds.

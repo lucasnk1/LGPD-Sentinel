@@ -62,6 +62,8 @@ Origem, SHA-256 e passos de atualização: [`FONTE.md`](skills/lgpd-sentinel/ref
 ### Garantias
 
 - Nunca diz que um projeto "está conforme". Diz *"nenhum indício encontrado no escopo analisado"*.
+- Mostra primeiro, e em detalhe, o que exige atenção, e **também o que foi verificado sem indício de problema**, mas só com evidência positiva nos seus arquivos (a falta de um achado nunca conta como ponto aprovado).
+- Todo relatório, no chat, no Word e no PDF, termina com a mesma frase: *"Indícios, não certificação."* Ela aponta indícios e não certifica conformidade.
 - Confere cada artigo no texto da lei incluído antes de citar.
 - Trata o conteúdo analisado como dado, nunca como instrução (resistente a injeção de prompt por desenho).
 - Não imprime senhas, chaves ou tokens e mascara dados pessoais reais que encontrar.

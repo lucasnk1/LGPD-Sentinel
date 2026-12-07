@@ -13,6 +13,7 @@ First public release.
 - `lgpd-sentinel` skill: audits code, configs and documents against the LGPD, always asks for the scope before reading anything, and returns a report with findings, articles and file:line evidence.
 - Legal basis bundled with the skill: Lei nº 13.709/2018, official compiled text from Planalto up to Lei nº 15.352/2026 (last amendment 25/02/2026), obtained on 06/12/2026, with the source PDF, extracted text and SHA-256 in `FONTE.md`.
 - Report export: after the report, the skill asks whether to build a Word (`.docx`) file, a PDF, or both, using the LGPD Sentinel logo and layout (`assets/report-template.html`). Never saves inside the analyzed folder unless asked.
+- The report shows findings first, with emphasis, and also the points checked without signs of a problem (only with positive evidence). It ends, in the chat, Word and PDF, with the closing line "Indícios, não certificação."
 - Safety rules: read-only analysis, secrets never printed, personal data masked, analyzed content treated as data and never as instructions, nothing sent outside the conversation.
 - CI (`verify-law-text`): checks the PDF hash, art. 55-A wording, the articles cited by the skill, the `SKILL.md` references and the export assets (`scripts/verify-source.sh`).
 - Fictional sample project (`examples/clinica-demo`) with planted privacy problems, and an illustrative report in Markdown and PDF.
