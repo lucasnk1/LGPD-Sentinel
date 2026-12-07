@@ -5,9 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 Versão em português: as entradas abaixo são curtas e seguem os mesmos tópicos. Em dúvida, veja o histórico de commits.
 
-## [1.0.0] - 2026-12-06
+## [1.0.1] - 2026-12-06
 
-First public release.
+First public release. A `v1.0.0` tag was created earlier the same day on a previous snapshot and was never released: use `v1.0.1`.
 
 ### Added
 - `lgpd-sentinel` skill: audits code, configs and documents against the LGPD, always asks for the scope before reading anything, and returns a report with findings, articles and file:line evidence.
@@ -24,4 +24,4 @@ First public release.
 - Text of the law only: ANPD regulations, case law and sector rules are not included.
 - Static analysis: it does not run the audited system.
 
-[1.0.0]: https://github.com/lucasnk1/LGPD-Sentinel/releases/tag/v1.0.0
+[1.0.1]: https://github.com/lucasnk1/LGPD-Sentinel/releases/tag/v1.0.1

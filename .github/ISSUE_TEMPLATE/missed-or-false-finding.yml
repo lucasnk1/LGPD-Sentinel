@@ -35,4 +35,4 @@ body:
     id: version
     attributes:
       label: Skill version or commit / Versão da skill ou commit
-      placeholder: v1.0.0
+      placeholder: v1.0.1
