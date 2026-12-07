@@ -1,0 +1,23 @@
+name: Law update / Atualização da lei
+description: Lei 13.709/2018 was amended and the bundled text is outdated.
+labels: ["law-update"]
+body:
+  - type: input
+    id: law
+    attributes:
+      label: New amending law / Nova lei alteradora
+      placeholder: Lei nº ... de ...
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the official compiled text (Planalto) / Link do texto compilado oficial
+      placeholder: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What changed that matters for the skill? / O que mudou que importa para a skill?
+      description: Articles affected, if you know.
