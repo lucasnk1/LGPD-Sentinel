@@ -14,7 +14,7 @@
 -->
 <style>
   @page { size: A4; margin: 22mm 16mm 20mm 16mm;
-    @bottom-left { content: "LGPD Sentinel · Lei 13.709/2018 (texto até a Lei 15.352/2026, obtido em 06/12/2026)"; font: 8pt 'Segoe UI', Arial, sans-serif; color: #667085; }
+    @bottom-left { content: "LGPD Sentinel · Lei 13.709/2018 (texto até a Lei 15.352/2026) · Indícios, não certificação"; font: 8pt 'Segoe UI', Arial, sans-serif; color: #667085; }
     @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt 'Segoe UI', Arial, sans-serif; color: #667085; } }
   * { box-sizing: border-box; }
   body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1D2939; margin: 0; }
@@ -38,12 +38,18 @@
   .card.alta { background: #FEF3F2; border-color: #FDA29B; } .card.alta .n { color: #B42318; }
   .card.media { background: #FFFAEB; border-color: #FEC84B; } .card.media .n { color: #B54708; }
   .card.baixa { background: #EFF8FF; border-color: #84CAFF; } .card.baixa .n { color: #175CD3; }
+  .card.ok { background: #ECFDF3; border-color: #75E0A7; } .card.ok .n { color: #067647; }
   table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 0; }
   th { background: #0B2A57; color: #fff; text-align: left; padding: 7px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   td { padding: 7px 8px; border-bottom: 1px solid #E4E7EC; vertical-align: top; }
   tr { break-inside: avoid; } tbody tr:nth-child(even) td { background: #F9FAFB; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   td code { font-family: Consolas, 'Courier New', monospace; font-size: 8.5pt; background: #F2F4F7; padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
   .sev { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: 8.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table.ok th { background: #067647; }
+  table.ok td { font-size: 8.5pt; } table.ok tbody tr:nth-child(even) td { background: #F6FEF9; }
+  .tick { color: #067647; font-weight: 700; }
+  h2.ok { color: #067647; border-bottom-color: #ABEFC6; font-size: 12pt; }
+  .final { margin-top: 18px; padding: 10px 14px; border-radius: 8px; background: #0B2A57; color: #fff; text-align: center; font-size: 10pt; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sev.alta { background: #FEE4E2; color: #B42318; } .sev.media { background: #FEF0C7; color: #B54708; } .sev.baixa { background: #D1E9FF; color: #175CD3; }
   ul.list { margin: 6px 0 6px 20px; padding: 0; } ul.list li { margin: 3px 0; }
   .disclaimer { margin-top: 22px; padding: 10px 14px; border: 1px solid #E4E7EC; border-radius: 8px; background: #F9FAFB; font-size: 9pt; color: #475467; break-inside: avoid; }
@@ -83,15 +89,25 @@
   <div class="card alta"><div class="n">{{N_ALTA}}</div><div class="l">Alta</div></div>
   <div class="card media"><div class="n">{{N_MEDIA}}</div><div class="l">Média</div></div>
   <div class="card baixa"><div class="n">{{N_BAIXA}}</div><div class="l">Baixa</div></div>
+  <div class="card ok"><div class="n">{{N_OK}}</div><div class="l">Sem indício</div></div>
 </div>
 <p>{{RESUMO_TEXTO}}</p>
 
-<h2>Achados</h2>
+<h2>Achados — o que exige atenção</h2>
 <table>
   <thead><tr><th>#</th><th>Gravidade</th><th>Tema</th><th>Artigo(s)</th><th>Evidência</th><th>O que fazer</th></tr></thead>
   <tbody>
     <!-- repita uma linha por achado; classe do selo: alta, media ou baixa -->
     <tr><td>{{N}}</td><td><span class="sev {{CLASSE_GRAVIDADE}}">{{GRAVIDADE}}</span></td><td>{{TEMA}}</td><td>{{ARTIGOS}}</td><td><code>{{EVIDENCIA}}</code></td><td>{{O_QUE_FAZER}}</td></tr>
+  </tbody>
+</table>
+
+<h2 class="ok">Pontos verificados sem indício de problema</h2>
+<table class="ok">
+  <thead><tr><th>Tema</th><th>Artigo(s)</th><th>O que foi observado</th><th>Evidência</th></tr></thead>
+  <tbody>
+    <!-- uma linha por ponto com evidência positiva. Sem pontos: troque a tabela pelo parágrafo "Nenhum ponto com evidência positiva no escopo analisado." -->
+    <tr><td><span class="tick">✓</span> {{TEMA_OK}}</td><td>{{ARTIGOS_OK}}</td><td>{{OBSERVADO}}</td><td><code>{{EVIDENCIA_OK}}</code></td></tr>
   </tbody>
 </table>
 
@@ -108,6 +124,8 @@
 <div class="disclaimer">
   <b>Aviso.</b> Este relatório aponta indícios com base no texto da lei indicado acima. Não certifica conformidade nem substitui parecer de advogado ou encarregado (DPO). Regulamentos da ANPD (por exemplo, sobre incidentes, encarregado e transferência internacional) não fazem parte da base usada e devem ser conferidos em gov.br/anpd.
 </div>
+
+<div class="final"><b>Indícios, não certificação.</b> Este relatório aponta indícios e não certifica conformidade com a LGPD.</div>
 
 </body>
 </html>

@@ -86,6 +86,16 @@ for asset in logo.svg logo.png report-template.html; do
   fi
 done
 
+# 9. The closing line is present in SKILL.md and in the export template
+closing="Indícios, não certificação."
+for f in "$SKILL_MD" "$SKILL_DIR/assets/report-template.html"; do
+  if grep -qF "$closing" "$f"; then
+    ok "closing line present in $(basename "$f")"
+  else
+    bad "closing line '$closing' missing in $(basename "$f")"
+  fi
+done
+
 echo
 if [ "$fail" -eq 0 ]; then echo "Result: OK"; else echo "Result: FAILED"; fi
 exit "$fail"
