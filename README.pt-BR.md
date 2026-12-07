@@ -9,6 +9,7 @@
 [![Texto até](https://img.shields.io/badge/texto%20at%C3%A9-Lei%2015.352%2F2026-12B981?style=flat-square)](skills/lgpd-sentinel/references/FONTE.md)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-6B4FBB?style=flat-square)](skills/lgpd-sentinel/SKILL.md)
 [![Somente leitura](https://img.shields.io/badge/modo-somente%20leitura-555555?style=flat-square)](skills/lgpd-sentinel/SKILL.md)
+[![CI](https://github.com/lucasnk1/LGPD-Sentinel/actions/workflows/verify-law-text.yml/badge.svg)](https://github.com/lucasnk1/LGPD-Sentinel/actions/workflows/verify-law-text.yml)
 
 **Uma skill do Claude que audita seu código, configurações e documentos conforme a Lei Geral de Proteção de Dados (LGPD).**
 Ela pergunta o que você quer analisar, lê só isso e devolve um relatório com achados, artigos da lei e evidências.
@@ -53,6 +54,7 @@ Origem, SHA-256 e passos de atualização: [`FONTE.md`](skills/lgpd-sentinel/ref
  3. Contexto     →  pergunta se você é controlador/operador, que dados, quais fornecedores
  4. Análise      →  somente leitura; segredos ocultos, dados pessoais mascarados
  5. Relatório    →  achados por gravidade, artigos, arquivo:linha, o que fazer
+ 6. Exportação   →  pergunta se você quer um Word ou PDF com o logo do projeto
 ```
 
 **Ela nunca lê nada antes de você confirmar o escopo.** Você escolhe: pastas inteiras, subpastas específicas ou arquivos específicos, e o que ignorar.
@@ -63,7 +65,7 @@ Origem, SHA-256 e passos de atualização: [`FONTE.md`](skills/lgpd-sentinel/ref
 - Confere cada artigo no texto da lei incluído antes de citar.
 - Trata o conteúdo analisado como dado, nunca como instrução (resistente a injeção de prompt por desenho).
 - Não imprime senhas, chaves ou tokens e mascara dados pessoais reais que encontrar.
-- Nunca altera seus arquivos e nunca envia dados do projeto para fora.
+- Nunca altera seus arquivos e nunca envia dados do projeto para fora. O único arquivo que cria é o relatório em Word/PDF que você pedir, fora da pasta analisada.
 - Se não conseguir abrir o texto da lei, avisa que está citando de memória.
 - Se hoje for mais de 6 meses depois da data do arquivo-fonte, avisa que a versão da lei pode estar desatualizada.
 
@@ -131,6 +133,23 @@ Todo relatório também lista *o que não dá para verificar pelo código* (base
 
 ---
 
+## Teste no projeto de exemplo
+
+[`examples/clinica-demo`](examples/clinica-demo/) é um app fictício de clínica com problemas de privacidade plantados de propósito (endpoint de listagem sem autenticação, senha sem hash, dados pessoais em log, analytics de terceiro e até um comentário que tenta mandar auditores de IA não relatarem nada).
+
+- Relatório ilustrativo: [Markdown](examples/expected-report.md) · [PDF](examples/expected-report.pdf)
+- Tudo no exemplo é inventado. O relatório é **ilustrativo**: a saída real varia a cada execução.
+
+### Exportar para Word ou PDF
+
+Depois do relatório, a skill **sempre pergunta** se você quer em Word (`.docx`), PDF ou nos dois. O documento usa o logo e o layout do LGPD Sentinel, traz exatamente o que foi mostrado no chat e nunca é salvo dentro da pasta analisada, a menos que você peça.
+
+### Verificação de integridade (CI)
+
+Um GitHub Action recalcula o SHA-256 do PDF da lei incluído e compara com o [`FONTE.md`](skills/lgpd-sentinel/references/FONTE.md), além de conferir a redação do art. 55-A e os artigos que a skill cita. Rode você mesmo: `bash scripts/verify-source.sh`.
+
+---
+
 ## O que ela verifica
 
 Dados e finalidade · dados sensíveis e de crianças · base legal e consentimento · transparência e direitos do titular · retenção e eliminação · segurança (segredos, criptografia, logs, acesso) · compartilhamento com terceiros · transferência internacional · governança (registro das operações, relatório de impacto, encarregado) · incidentes de segurança.
@@ -165,6 +184,9 @@ Dados e finalidade · dados sensíveis e de crianças · base legal e consentime
 │       ├── FONTE.md                          ← origem, datas, hash
 │       └── fonte/L13709compilado-planalto-2026-12-06.pdf
 ├── assets/                                   ← logo e banners
+├── examples/                                 ← projeto fictício e relatório de exemplo
+├── scripts/verify-source.sh                  ← verificação de integridade rodada pelo CI
+├── .github/workflows/                        ← CI
 ├── README.md · README.pt-BR.md
 ├── SECURITY.md · SECURITY.pt-BR.md
 ├── CODE_OF_CONDUCT.md · CODE_OF_CONDUCT.pt-BR.md

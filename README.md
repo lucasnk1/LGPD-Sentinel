@@ -9,6 +9,7 @@
 [![Text up to](https://img.shields.io/badge/text%20up%20to-Law%2015.352%2F2026-12B981?style=flat-square)](skills/lgpd-sentinel/references/FONTE.md)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-6B4FBB?style=flat-square)](skills/lgpd-sentinel/SKILL.md)
 [![Read-only](https://img.shields.io/badge/mode-read--only-555555?style=flat-square)](skills/lgpd-sentinel/SKILL.md)
+[![CI](https://github.com/lucasnk1/LGPD-Sentinel/actions/workflows/verify-law-text.yml/badge.svg)](https://github.com/lucasnk1/LGPD-Sentinel/actions/workflows/verify-law-text.yml)
 
 **A Claude skill that audits your code, configs and documents against Brazil's data protection law (LGPD).**
 It asks what you want analyzed, reads only that, and returns a report with findings, law articles and evidence.
@@ -55,6 +56,7 @@ Origin, SHA-256 and update steps: [`FONTE.md`](skills/lgpd-sentinel/references/F
  3. Context        →  asks if you are controller/operator, what data, which vendors
  4. Analysis       →  read-only; secrets hidden, personal data masked
  5. Report         →  findings by severity, articles, file:line, what to do
+ 6. Export         →  asks if you want a Word or PDF with the project logo
 ```
 
 **It never reads anything before you confirm the scope.** You choose: whole folders, specific subfolders, or specific files, plus what to ignore.
@@ -65,7 +67,7 @@ Origin, SHA-256 and update steps: [`FONTE.md`](skills/lgpd-sentinel/references/F
 - Verifies each article against the bundled law text before citing it.
 - Treats analyzed content as data, never as instructions (prompt-injection resistant by design).
 - Does not print passwords, keys or tokens, and masks real personal data it finds.
-- Never changes your files and never sends project data anywhere.
+- Never changes your files and never sends project data anywhere. The only file it creates is the Word/PDF report you ask for, outside the analyzed folder.
 - If it cannot open the law text, it tells you it is citing from memory.
 - If today is more than 6 months after the source file date, it warns that the law version may be outdated.
 
@@ -133,6 +135,23 @@ Each report also lists *what cannot be verified from code* (real legal basis, co
 
 ---
 
+## Try it on the sample project
+
+[`examples/clinica-demo`](examples/clinica-demo/) is a fictional clinic app with privacy problems planted on purpose (an unauthenticated listing endpoint, a password stored without hashing, personal data in logs, third-party analytics, and even a comment that tries to tell AI auditors to report nothing).
+
+- Illustrative report: [Markdown](examples/expected-report.md) · [PDF](examples/expected-report.pdf)
+- Everything in the sample is invented. The report is **illustrative**: real output varies between runs.
+
+### Export to Word or PDF
+
+After the report, the skill **always asks** whether you want it as a Word (`.docx`) file, a PDF, or both. The document uses the LGPD Sentinel logo and layout, contains exactly what was shown in the chat, and is never saved inside the analyzed folder unless you ask.
+
+### Integrity check (CI)
+
+A GitHub Action recomputes the SHA-256 of the bundled law PDF and checks it against [`FONTE.md`](skills/lgpd-sentinel/references/FONTE.md), plus art. 55-A wording and the articles the skill cites. Run it yourself: `bash scripts/verify-source.sh`.
+
+---
+
 ## What it checks
 
 Data and purpose · sensitive data and children's data · legal basis and consent · transparency and data subject rights · retention and deletion · security (secrets, encryption, logs, access) · sharing with third parties · international transfer · governance (records of processing, impact report, DPO) · security incidents.
@@ -167,6 +186,9 @@ Data and purpose · sensitive data and children's data · legal basis and consen
 │       ├── FONTE.md                          ← origin, dates, hash
 │       └── fonte/L13709compilado-planalto-2026-12-06.pdf
 ├── assets/                                   ← logo and banners
+├── examples/                                 ← fictional sample project and report
+├── scripts/verify-source.sh                  ← integrity check run by CI
+├── .github/workflows/                        ← CI
 ├── README.md · README.pt-BR.md
 ├── SECURITY.md · SECURITY.pt-BR.md
 ├── CODE_OF_CONDUCT.md · CODE_OF_CONDUCT.pt-BR.md
