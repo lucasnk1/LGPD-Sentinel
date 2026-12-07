@@ -1,6 +1,6 @@
 # Relatório de pontos de atenção — LGPD (exemplo)
 
-> **Isto é um exemplo ilustrativo** do tipo de relatório que a skill produz para [`clinica-demo`](clinica-demo/), escrito seguindo o método descrito no [`SKILL.md`](../skills/lgpd-sentinel/SKILL.md). Não é a saída literal de uma execução: o texto real varia a cada vez. O projeto e todos os dados são fictícios.
+> **Isto é um exemplo ilustrativo** (também em [PDF](expected-report.pdf), como a exportação da skill o entrega) do tipo de relatório que a skill produz para [`clinica-demo`](clinica-demo/), escrito seguindo o método descrito no [`SKILL.md`](../skills/lgpd-sentinel/SKILL.md). Não é a saída literal de uma execução: o texto real varia a cada vez. O projeto e todos os dados são fictícios.
 
 > **Base legal desta auditoria**
 > - Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais — LGPD).
