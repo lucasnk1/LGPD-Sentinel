@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório LGPD Sentinel</title>
+<!--
+  MODELO DO RELATÓRIO LGPD SENTINEL
+  Como usar: substitua cada {{MARCADOR}} pelo conteúdo do relatório que já foi mostrado no chat.
+  Não acrescente, remova nem reescreva achados: só diagramação.
+  Escape &, < e > nos textos. Repita as linhas <tr> da tabela, uma por achado.
+  Na coluna Evidência, coloque &lt;wbr&gt; depois de cada "/" para o caminho quebrar de forma limpa.
+  Mantenha logo.svg (ou logo.png) na mesma pasta deste arquivo ao gerar o PDF.
+  Para Word (.docx), reproduza esta mesma estrutura e as mesmas cores.
+-->
+<style>
+  @page { size: A4; margin: 22mm 16mm 20mm 16mm;
+    @bottom-left { content: "LGPD Sentinel · Lei 13.709/2018 (texto até a Lei 15.352/2026, obtido em 06/12/2026)"; font: 8pt 'Segoe UI', Arial, sans-serif; color: #667085; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt 'Segoe UI', Arial, sans-serif; color: #667085; } }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1D2939; margin: 0; }
+  h2 { font-size: 14pt; color: #0B3B8F; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #D0E2F5; break-after: avoid; }
+  p { margin: 6px 0; }
+  .cover { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 14px; color: #fff;
+    background: linear-gradient(120deg, #071426 0%, #0B2A57 60%, #0A5C4B 100%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover img { width: 78px; height: 78px; flex: none; }
+  .cover .t1 { font-size: 24pt; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+  .cover .t2 { font-size: 11.5pt; color: #BFD6F2; margin-top: 3px; }
+  .meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; }
+  .meta span { font-size: 9pt; padding: 3px 10px; border-radius: 999px; background: #EEF4FB; color: #0B3B8F; border: 1px solid #D0E2F5; }
+  .legal { border: 1px solid #B7E4D3; background: #F0FBF6; border-left: 5px solid #12B981; border-radius: 8px; padding: 10px 14px; margin: 16px 0; font-size: 9.5pt; break-inside: avoid; }
+  .legal b.h { display: block; color: #0A5C4B; margin-bottom: 4px; }
+  .legal ul { margin: 4px 0 0 18px; padding: 0; }
+  .grid { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; font-size: 10pt; }
+  .grid dt { color: #667085; font-weight: 600; } .grid dd { margin: 0; }
+  .summary { display: flex; gap: 10px; margin: 8px 0 12px; }
+  .card { flex: 1; border-radius: 10px; padding: 10px 12px; border: 1px solid #E4E7EC; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card .n { font-size: 22pt; font-weight: 800; line-height: 1; } .card .l { font-size: 9pt; color: #475467; }
+  .card.alta { background: #FEF3F2; border-color: #FDA29B; } .card.alta .n { color: #B42318; }
+  .card.media { background: #FFFAEB; border-color: #FEC84B; } .card.media .n { color: #B54708; }
+  .card.baixa { background: #EFF8FF; border-color: #84CAFF; } .card.baixa .n { color: #175CD3; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 0; }
+  th { background: #0B2A57; color: #fff; text-align: left; padding: 7px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  td { padding: 7px 8px; border-bottom: 1px solid #E4E7EC; vertical-align: top; }
+  tr { break-inside: avoid; } tbody tr:nth-child(even) td { background: #F9FAFB; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  td code { font-family: Consolas, 'Courier New', monospace; font-size: 8.5pt; background: #F2F4F7; padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+  .sev { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: 8.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sev.alta { background: #FEE4E2; color: #B42318; } .sev.media { background: #FEF0C7; color: #B54708; } .sev.baixa { background: #D1E9FF; color: #175CD3; }
+  ul.list { margin: 6px 0 6px 20px; padding: 0; } ul.list li { margin: 3px 0; }
+  .disclaimer { margin-top: 22px; padding: 10px 14px; border: 1px solid #E4E7EC; border-radius: 8px; background: #F9FAFB; font-size: 9pt; color: #475467; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img src="logo.svg" alt="LGPD Sentinel">
+  <div>
+    <div class="t1">LGPD Sentinel</div>
+    <div class="t2">Relatório de pontos de atenção — LGPD</div>
+  </div>
+</div>
+<div class="meta"><span>{{DATA_ANALISE}}</span><span>Lei nº 13.709/2018</span><span>Texto até a Lei nº 15.352/2026</span></div>
+
+<div class="legal">
+  <b class="h">Base legal desta auditoria</b>
+  <ul>
+    <li>Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais — LGPD).</li>
+    <li>Texto compilado oficial do Planalto, com as alterações das Leis nº 13.853/2019, 14.010/2020, 14.460/2022 e 15.352/2026. <b>Última alteração: Lei nº 15.352, de 25/02/2026.</b></li>
+    <li>Arquivo usado: <code>references/fonte/L13709compilado-planalto-2026-12-06.pdf</code>, obtido em <b>06/12/2026</b>.</li>
+    <li>Não inclui regulamentos da ANPD (resoluções, guias) nem jurisprudência. Não substitui advogado ou encarregado (DPO).</li>
+  </ul>
+</div>
+
+<h2>Escopo</h2>
+<dl class="grid">
+  <dt>Analisado</dt><dd>{{ESCOPO_ANALISADO}}</dd>
+  <dt>Ignorado</dt><dd>{{ESCOPO_IGNORADO}}</dd>
+  <dt>Não lido</dt><dd>{{ESCOPO_NAO_LIDO}}</dd>
+  <dt>Contexto informado</dt><dd>{{CONTEXTO}}</dd>
+</dl>
+
+<h2>Resumo</h2>
+<div class="summary">
+  <div class="card alta"><div class="n">{{N_ALTA}}</div><div class="l">Alta</div></div>
+  <div class="card media"><div class="n">{{N_MEDIA}}</div><div class="l">Média</div></div>
+  <div class="card baixa"><div class="n">{{N_BAIXA}}</div><div class="l">Baixa</div></div>
+</div>
+<p>{{RESUMO_TEXTO}}</p>
+
+<h2>Achados</h2>
+<table>
+  <thead><tr><th>#</th><th>Gravidade</th><th>Tema</th><th>Artigo(s)</th><th>Evidência</th><th>O que fazer</th></tr></thead>
+  <tbody>
+    <!-- repita uma linha por achado; classe do selo: alta, media ou baixa -->
+    <tr><td>{{N}}</td><td><span class="sev {{CLASSE_GRAVIDADE}}">{{GRAVIDADE}}</span></td><td>{{TEMA}}</td><td>{{ARTIGOS}}</td><td><code>{{EVIDENCIA}}</code></td><td>{{O_QUE_FAZER}}</td></tr>
+  </tbody>
+</table>
+
+<h2>O que não dá para verificar pelo código</h2>
+<ul class="list">
+  <li>{{ITEM_NAO_VERIFICAVEL}}</li>
+</ul>
+
+<h2>Perguntas em aberto</h2>
+<ul class="list">
+  <li>{{PERGUNTA_EM_ABERTO}}</li>
+</ul>
+
+<div class="disclaimer">
+  <b>Aviso.</b> Este relatório aponta indícios com base no texto da lei indicado acima. Não certifica conformidade nem substitui parecer de advogado ou encarregado (DPO). Regulamentos da ANPD (por exemplo, sobre incidentes, encarregado e transferência internacional) não fazem parte da base usada e devem ser conferidos em gov.br/anpd.
+</div>
+
+</body>
+</html>

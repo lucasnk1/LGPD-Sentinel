@@ -77,6 +77,15 @@ else
   ok "legal text uses LF line endings"
 fi
 
+# 8. Report-export assets referenced by SKILL.md exist
+for asset in logo.svg logo.png report-template.html; do
+  if [ -s "$SKILL_DIR/assets/$asset" ] && grep -q "assets/$asset" "$SKILL_MD"; then
+    ok "asset $asset exists and is referenced by SKILL.md"
+  else
+    bad "asset $asset is missing, empty or not referenced by SKILL.md"
+  fi
+done
+
 echo
 if [ "$fail" -eq 0 ]; then echo "Result: OK"; else echo "Result: FAILED"; fi
 exit "$fail"
