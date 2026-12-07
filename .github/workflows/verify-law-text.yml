@@ -1,0 +1,19 @@
+name: Verify legal source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Integrity of the bundled law text
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source PDF hash, text and references
+        run: bash scripts/verify-source.sh
